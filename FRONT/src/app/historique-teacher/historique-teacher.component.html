@@ -1,0 +1,43 @@
+<div class="history-container">
+  <h2>Historique des Demandes d'Absence</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Période</th>
+        <th>Séances</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let absence of absences">
+        <tr [class.expandable]="absence.acceptee === 'oui'" (click)="absence.acceptee === 'oui' && toggleRow(absence.id)">
+          <td>{{ absence.id }}</td>
+          <td>{{ getDateRange(absence) }}</td>
+          <td>{{ getSeanceRange(absence) }}</td>
+          <td>
+            <span [ngClass]="{
+              'status-pending': getStatus(absence.acceptee) === 'En Attente',
+              'status-accepted': getStatus(absence.acceptee) === 'Acceptée',
+              'status-rejected': getStatus(absence.acceptee) === 'Refusée'
+            }">
+              {{ getStatus(absence.acceptee) }}
+            </span>
+          </td>
+        </tr>
+        <tr class="details-row" *ngIf="absence.acceptee === 'oui' && isRowExpanded(absence.id)">
+          <td colspan="4">
+            <div class="details-content">
+              <p><strong>Pinned:</strong> {{ absence.pinned || 'N/A' }}</p>
+              <!-- Add more details here if the DTO is expanded in the future -->
+            </div>
+          </td>
+        </tr>
+      </ng-container>
+      <tr *ngIf="absences.length === 0">
+        <td colspan="4">Aucune demande d'absence trouvée.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

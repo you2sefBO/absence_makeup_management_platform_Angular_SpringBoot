@@ -1,0 +1,117 @@
+.form {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+.form-title {
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.input-container {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  font-size: 1rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  outline: none;
+  backdrop-filter: blur(5px);
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.input:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.input-container .icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.input-container .icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.error-container {
+  margin-top: 5px;
+}
+
+.error {
+  color: #ff6b6b;
+  font-size: 0.8rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.forgot-password {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.forgot-password a {
+  color: #fff;
+  font-size: 0.9rem;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.forgot-password a:hover {
+  opacity: 1;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: #1a2a44;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.submit svg {
+  width: 20px;
+  height: 20px;
+}
+
+.submit:hover {
+  background: #2b3a55;
+}
+
+.submit:disabled {
+  background: #1a2a44;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
